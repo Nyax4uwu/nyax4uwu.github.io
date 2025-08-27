@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nyax4uwu • Web</title>
+<meta name="description" content="Notas, stack en progreso y pequeños experimentos de Nyax4uwu.">
+<style>
+  :root{
+    --bg:#0f1115; --panel:#141825; --text:#e8eaf1; --muted:#9aa3b2;
+    --accent:#8b5cf6; --border:rgba(255,255,255,.09);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:15.8px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif;color:var(--text);
+       background:radial-gradient(1100px 720px at 85% -15%,rgba(139,92,246,.18),transparent 60%),var(--bg)}
+  .container{width:min(980px,92%);margin-inline:auto}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{filter:brightness(1.1)}
+  header{position:sticky;top:0;z-index:10;background:linear-gradient(to bottom,var(--bg),rgba(15,17,21,.6));
+          border-bottom:1px solid var(--border);backdrop-filter:saturate(140%) blur(8px)}
+  .head{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+  .brand{display:flex;gap:10px;align-items:center;color:var(--text);text-decoration:none}
+  .logo{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--accent);font-weight:800;color:#fff}
+  nav button{display:none}
+  nav ul{display:flex;gap:14px;list-style:none;margin:0;padding:0}
+  nav a{color:var(--text);padding:8px 10px;border-radius:10px}
+  nav a:hover{background:rgba(255,255,255,.06)}
+  .lang{display:inline-flex;gap:6px;border:1px solid var(--border);border-radius:10px;padding:6px 10px}
+  .lang button{background:transparent;border:0;color:var(--text);cursor:pointer;opacity:.7}
+  .lang button.active{opacity:1;color:#fff}
+  main{padding:60px 0 28px}
+  h1{font-size:clamp(26px,4vw,38px);margin:0 0 8px}
+  h2{font-size:clamp(20px,3vw,26px);margin:0 0 10px}
+  .lead{color:var(--muted);max-width:66ch}
+  .section{padding:26px 0}
+  .panel{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px 16px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:8px 0 0;padding:0}
+  .chip{padding:7px 10px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:999px}
+  .tag{font-size:12px;color:var(--muted)}
+  .muted{color:var(--muted)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  footer{padding:20px 0;border-top:1px solid var(--border);margin-top:18px}
+  @media (max-width:760px){
+    nav button{display:block;background:transparent;border:0;color:var(--text);font-size:22px}
+    nav ul{position:absolute;right:4%;top:57px;background:var(--panel);padding:10px;border-radius:12px;border:1px solid var(--border);display:none;flex-direction:column;gap:6px}
+    nav ul.open{display:flex}
+    .two{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="container head">
+    <a class="brand" href="#top" aria-label="Home">
+      <image class="logo" src="https://avatars.githubusercontent.com/u/224367163?v=4"></image><strong>Nyax4uwu</strong>
+    </a>
+    <nav aria-label="Main">
+      <button id="navToggle" aria-expanded="false" aria-controls="menu">☰</button>
+      <ul id="menu">
+        <li><a href="#about" data-i18n="nav_about">Sobre mí</a></li>
+        <li><a href="#now" data-i18n="nav_now">Ahora</a></li>
+        <li><a href="#stack" data-i18n="nav_stack">Stack</a></li>
+        <li><a href="#notes" data-i18n="nav_notes">Notas</a></li>
+        <li><a href="#contact" data-i18n="nav_contact">Contacto</a></li>
+      </ul>
+    </nav>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button id="btnEn" class="active">EN</button>
+      <button id="btnEs">ES</button>
+    </div>
+  </div>
+</header>
+
+<main id="top" class="container">
+  <section class="section">
+    <h1 data-i18n="hero_title">Hola, soy Nyax4uwu 👋</h1>
+    <p class="lead" data-i18n="hero_lead">
+      Este perfil es simple y honesto: estoy aprendiendo y dejando notas públicas mientras mejoro.
+    </p>
+  </section>
+
+  <section id="about" class="section">
+    <h2 data-i18n="about_title">Sobre mí</h2>
+    <div class="panel">
+      <p class="muted" data-i18n="about_body">
+        Me interesan las bases de programación y el desarrollo web.
+        Todavía no tengo proyectos grandes aquí; por ahora uso el repositorio para apuntes y pequeños experimentos.
+      </p>
+    </div>
+  </section>
+
+  <section id="now" class="section">
+    <h2 data-i18n="now_title">Ahora (en qué estoy)</h2>
+    <div class="two">
+      <div class="panel">
+        <ul class="muted" style="margin:0 0 6px 18px">
+          <li data-i18n="now_1">Repasando HTML/CSS (layouts, accesibilidad básica).</li>
+          <li data-i18n="now_2">Practicando JavaScript.</li>
+          <li data-i18n="now_3">Python para scripts simples.</li>
+          <li data-i18n="now_4">C# y Java.</li>
+          <li data-i18n="now_5">Git y GitHub: flujo básico, commits limpios.</li>
+        </ul>
+        <p class="tag" data-i18n="updated">Última actualización: <span id="updated"></span></p>
+      </div>
+      <div class="panel">
+        <p class="muted" data-i18n="note_real">
+          Meta realista: constancia > perfección. Si algo funciona y es legible, luego lo mejoro.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack" class="section">
+    <h2 data-i18n="stack_title">Stack (en progreso)</h2>
+    <div class="panel">
+      <ul class="chips" aria-label="Tecnologías">
+        <li class="chip">HTML/CSS <span class="tag">learning</span></li>
+        <li class="chip">JavaScript <span class="tag">learning</span></li>
+        <li class="chip">NodeJS <span class="tag">learning</span></li>
+        <li class="chip">Python <span class="tag">learning</span></li>
+        <li class="chip">C# <span class="tag">learning</span></li>
+        <li class="chip">Java <span class="tag">learning</span></li>
+        <li class="chip">Git/GitHub <span class="tag">basics</span></li>
+      </ul>
+      <p class="muted" style="margin:10px 0 0" data-i18n="stack_note">
+        Explorando después: React, Node.js y un poco de Unity (C#).
+      </p>
+    </div>
+  </section>
+
+  <section id="notes" class="section">
+    <h2 data-i18n="notes_title">Notas / Roadmap</h2>
+    <div class="panel">
+      <ul class="muted" style="margin:0 0 0 18px">
+        <li data-i18n="todo_1">Publicar apuntes de HTML/CSS.</li>
+        <li data-i18n="todo_2">Subir snippets JS.</li>
+        <li data-i18n="todo_3">Python: scripts de utilidades (renombrado de archivos, requests).</li>
+        <li data-i18n="todo_4">Ejercicios de consola en C# y Java (I/O, estructuras).</li>
+        <li data-i18n="todo_5">Página simple con GitHub Pages (esta).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <h2 data-i18n="contact_title">Contacto</h2>
+    <div class="panel">
+      <p class="muted">
+        GitHub: <a href="https://github.com/Nyax4uwu" target="_blank" rel="noopener">github.com/Nyax4uwu</a><br>
+        X: <a href="https://x.com/Nyax4uwu" target="_blank" rel="noopener">x.com/Nyax4uwu</a><br>
+        Discord: <a href="https://discord.gg/invitehere" target="_blank" rel="noopener">discord.gg/invitehere</a><br>
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p class="muted">© <span id="year"></span> Nyax4uwu · <span data-i18n="footer_note">Notas y avances.</span></p>
+  </div>
+</footer>
+
+<script>
+  // Footer year
+  document.getElementById('year').textContent = new Date().getFullYear();
+  // Updated date (simple, local)
+  const d = new Date(); 
+  const pad = n => String(n).padStart(2,'0');
+  document.getElementById('updated').textContent = `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+
+  // Mobile nav
+  const toggle = document.getElementById('navToggle');
+  const menu = document.getElementById('menu');
+  toggle?.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  // Simple i18n ES/EN
+  const dict = {
+    es:{
+      nav_about:"Sobre mí", nav_now:"Ahora", nav_stack:"Stack", nav_notes:"Notas", nav_contact:"Contacto",
+      hero_title:"Hola, soy Nyax4uwu 👋",
+      hero_lead:"Este perfil es simple y honesto: estoy aprendiendo y dejando notas públicas mientras mejoro.",
+      about_title:"Sobre mí",
+      about_body:"Me interesan las bases de programación y el desarrollo web. Todavía no tengo proyectos grandes aquí; por ahora uso el repositorio para apuntes y pequeños experimentos.",
+      now_title:"Ahora (en qué estoy)",
+      now_1:"Repasando HTML/CSS (layouts, accesibilidad básica).",
+      now_2:"Practicando JavaScript.",
+      now_3:"Python para scripts simples.",
+      now_4:"C# y Java.",
+      now_5:"Git y GitHub: flujo básico, commits limpios.",
+      updated:"Última actualización:",
+      note_real:"Meta realista: constancia > perfección. Si algo funciona y es legible, luego lo mejoro.",
+      stack_title:"Stack (en progreso)",
+      stack_note:"Explorando después: React, Node.js y un poco de Unity (C#).",
+      notes_title:"Notas / Roadmap",
+      todo_1:"Publicar apuntes de HTML/CSS.",
+      todo_2:"Subir snippets JS.",
+      todo_3:"Python: scripts de utilidades (renombrado de archivos, requests).",
+      todo_4:"Ejercicios de consola en C# y Java (I/O, estructuras).",
+      todo_5:"Página simple con GitHub Pages (esta).",
+      contact_title:"Contacto",
+      footer_note:"Web, Notas y Avances."
+    },
+    en:{
+      nav_about:"About", nav_now:"Now", nav_stack:"Stack", nav_notes:"Notes", nav_contact:"Contact",
+      hero_title:"Hi, I'm Nyax4uwu 👋",
+      hero_lead:"This profile is simple & honest: I'm learning and leaving public notes as I improve.",
+      about_title:"About",
+      about_body:"I care about programming fundamentals and web dev. No big projects here yet; for now I use this repo for notes and small experiments.",
+      now_title:"Now (what I'm doing)",
+      now_1:"Reviewing HTML/CSS (layouts, basic accessibility).",
+      now_2:"Practicing JavaScript.",
+      now_3:"Python for small scripts.",
+      now_4:"C# and Java.",
+      now_5:"Git & GitHub: basic workflow, clean commits.",
+      updated:"Last updated:",
+      note_real:"Realistic goal: consistency > perfection. If it works and is readable, I'll improve it later.",
+      stack_title:"Stack (in progress)",
+      stack_note:"Exploring next: React, Node.js and a bit of Unity (C#).",
+      notes_title:"Notes / Roadmap",
+      todo_1:"Publish HTML/CSS notes.",
+      todo_2:"Push JS snippets.",
+      todo_3:"Python: small utility scripts (file rename, requests).",
+      todo_4:"Console exercises in C# and Java (I/O, structures).",
+      todo_5:"Simple page with GitHub Pages (this one).",
+      contact_title:"Contact",
+      footer_note:"Web, Notes & Progress."
+    }
+  };
+  const els = document.querySelectorAll("[data-i18n]");
+  function setLang(lang){
+    els.forEach(el=>{
+      const k = el.dataset.i18n;
+      if (dict[lang][k] !== undefined) el.innerHTML = dict[lang][k];
+    });
+    document.getElementById('btnEs').classList.toggle('active', lang==="es");
+    document.getElementById('btnEn').classList.toggle('active', lang==="en");
+    document.documentElement.lang = lang;
+  }
+  document.getElementById('btnEs').addEventListener('click', ()=>setLang('es'));
+  document.getElementById('btnEn').addEventListener('click', ()=>setLang('en'));
+  // idioma inicial por navegador
+  setLang(navigator.language.startsWith('en') ? 'es' : 'en');
+</script>
+</body>
+</html>
